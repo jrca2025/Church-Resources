@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DISC Personality Test</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: Georgia, serif;
+            background-color: white;
+            color: black;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            background-color: white;
+            border-bottom: 2px solid black;
+            padding: 40px 20px;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 3em;
+            font-weight: normal;
+            letter-spacing: 0.05em;
+            margin-bottom: 20px;
+        }
+        
+        .header p {
+            font-size: 1.1em;
+            margin-bottom: 10px;
+        }
+        
+        .header .subtext {
+            font-size: 0.9em;
+        }
+        
+        .section {
+            background-color: white;
+            border: 2px solid black;
+            padding: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .section-title {
+            font-size: 2.5em;
+            font-weight: normal;
+            border-bottom: 4px solid black;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .question {
+            padding-bottom: 30px;
+            border-bottom: 1px solid #ccc;
+            margin-bottom: 30px;
+        }
+        
+        .question:last-of-type {
+            border-bottom: none;
+        }
+        
+        .question-text {
+            font-weight: normal;
+            margin-bottom: 20px;
+            font-size: 1em;
+        }
+        
+        .options {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+        }
+        
+        .option {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+        }
+        
+        .option input[type="radio"] {
+            width: 16px;
+            height: 16px;
+            cursor: pointer;
+        }
+        
+        .option-label {
+            font-size: 0.75em;
+            margin-top: 8px;
+            text-align: center;
+        }
+        
+        .section-total {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 2px solid black;
+            font-size: 0.9em;
+        }
+        
+        .submit-btn {
+            width: 100%;
+            padding: 20px;
+            font-size: 1.2em;
+            font-family: Georgia, serif;
+            background-color: black;
+            color: white;
+            border: 2px solid black;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .submit-btn:hover:not(:disabled) {
+            background-color: #333;
+        }
+        
+        .submit-btn:disabled {
+            background-color: #ddd;
+            color: #999;
+            border-color: #ddd;
+            cursor: not-allowed;
+        }
+        
+        .results {
+            background-color: white;
+            border: 2px solid black;
+            padding: 40px;
+        }
+        
+        .results h1 {
+            font-size: 2.5em;
+            font-weight: normal;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .result-badge {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .result-code {
+            display: inline-block;
+            background-color: black;
+            color: white;
+            border: 4px solid black;
+            padding: 20px 40px;
+            font-size: 2.5em;
+            font-weight: normal;
+        }
+        
+        .result-description {
+            background-color: white;
+            border-left: 4px solid black;
+            padding: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .result-description h2 {
+            font-size: 1.8em;
+            font-weight: normal;
+            margin-bottom: 20px;
+        }
+        
+        .result-description p {
+            white-space: pre-line;
+            line-height: 1.8;
+        }
+        
+        .development {
+            background-color: white;
+            border-left: 4px solid black;
+            padding: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .development h3 {
+            font-size: 1.4em;
+            font-weight: normal;
+            margin-bottom: 20px;
+        }
+        
+        .development ul {
+            list-style: none;
+        }
+        
+        .development li {
+            margin-bottom: 10px;
+            padding-left: 20px;
+        }
+        
+        .development li:before {
+            content: "•";
+            margin-left: -20px;
+            margin-right: 10px;
+        }
+        
+        .scores {
+            background-color: white;
+            border: 2px solid black;
+            padding: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .scores h3 {
+            font-size: 1.2em;
+            font-weight: normal;
+            margin-bottom: 20px;
+        }
+        
+        .scores-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+        
+        .score-item {
+            text-align: center;
+            border: 1px solid black;
+            padding: 20px;
+        }
+        
+        .score-value {
+            font-size: 2em;
+            font-weight: normal;
+        }
+        
+        .score-label {
+            font-size: 0.9em;
+            margin-top: 5px;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2em;
+            }
+            
+            .section {
+                padding: 20px;
+            }
+            
+            .options {
+                gap: 8px;
+            }
+            
+            .option-label {
+                font-size: 0.65em;
+            }
+            
+            .scores-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div id="test-view">
+            <div class="header">
+                <h1>DISC Personality Test</h1>
+                <p>My Personality | My Leadership Style</p>
+                <p class="subtext">Cross and Anchor Church</p>
+            </div>
+
+            <div id="questions-container"></div>
+
+            <button class="submit-btn" id="submit-btn" disabled>Please answer all questions</button>
+        </div>
+
+        <div id="results-view" class="hidden"></div>
+    </div>
+
+    <script>
+        const questions = {
+            D: [
+                "I am assertive, demanding and decisive.",
+                "I enjoy doing multiple tasks at once.",
+                "I thrive in a challenge-based environment.",
+                "I think about tasks above others or myself.",
+                "I am motivated by accomplishment and authority."
+            ],
+            I: [
+                "I enjoy influencing and inspiring other people.",
+                "I am optimistic about others.",
+                "I tend to be the life of the party.",
+                "I think about motivating people.",
+                "I am motivated by recognition or approval."
+            ],
+            S: [
+                "I thrive in consistent environments.",
+                "I prefer specifics over generalizations.",
+                "I enjoy small groups of people.",
+                "I prefer being a member of a team.",
+                "I am motivated by stability and support."
+            ],
+            C: [
+                "I typically avoid taking big risks.",
+                "I love tasks, order and details.",
+                "I am right most of the time.",
+                "I comply with clearly defined rules.",
+                "I am motivated by quality and correctness."
+            ]
+        };
+
+        const descriptions = {
+            D: {
+                title: "D - Direct and Decisive",
+                content: "Direct and decisive; \"D\" personalities are risk takers and problem solvers. They're more focused on completing tasks and achieving results than gaining approval from others. Their internal drive can sometimes make them appear less sensitive, but they're unafraid to challenge the status quo and thrive when developing new ideas.\n\nThe greatest fear of a \"D\" is being taken advantage of. Possible weaknesses include avoiding routine, overstepping authority, being argumentative, or taking on too much.",
+                development: ["Listen attentively to others", "Support other team members", "Invest in relationships", "Balance control with collaboration", "Value others' opinions and feelings"]
+            },
+            DI: {
+                title: "D/I - Curious Go-Getters",
+                content: "Curious go-getters who focus on the bottom line and work hard to achieve goals. They're more determined than inspirational, but their high standards often inspire others to follow. They have many interests and can become distracted by too many projects. They benefit from focusing, prioritizing, and slowing down.",
+                development: ["Focus on priorities", "Avoid distraction from multiple projects", "Slow down when needed", "Involve others constructively"]
+            },
+            DS: {
+                title: "D/S - Achievers Who Persevere",
+                content: "Achievers who persevere; active yet steady, with a calm sensitivity that makes them strong leaders. They are people-oriented but can be decisive and dominant when managing tasks or projects. Their determination drives them toward goals, but they benefit from slowing down to reflect and prioritize relationships.",
+                development: ["Slow down to reflect", "Prioritize relationships", "Balance task and people focus", "Take time for connection"]
+            },
+            DC: {
+                title: "D/C - Challengers",
+                content: "Challengers who can be determined learners or strong critics. They value being in charge but care little for others' opinions if it prevents the job from getting done. They think ahead, explore every option, and often prefer working alone. They are motivated by challenges and make strong administrators.",
+                development: ["Relax more", "Focus on people", "Develop collaborative skills", "Consider others' perspectives"]
+            },
+            I: {
+                title: "I - Inspiring and Impressive",
+                content: "Inspiring and impressive; enthusiastic, optimistic, impulsive, and expressive. They are creative problem solvers and encouragers. They often have many friends but can become more concerned with popularity than results. Their greatest fear is rejection, but they excel in motivating others.\n\nThey may struggle with details and listening, but when they manage their emotions and focus on others, they can be effective teammates and peacemakers.",
+                development: ["Pay attention to tasks", "Balance emotions and actions", "Slow down when needed", "Listen more, talk less", "Make thoughtful decisions"]
+            },
+            ID: {
+                title: "I/D - Persuasive and Energetic Leaders",
+                content: "Persuasive and energetic leaders who enjoy large groups and use influence to inspire and lead. They need variety, freedom, and movement, and can sometimes act impulsively. They benefit from slowing down and being more reflective.",
+                development: ["Slow down and reflect", "Consider consequences", "Plan before acting", "Balance spontaneity with strategy"]
+            },
+            IS: {
+                title: "I/S - Warm, Influential Counselors",
+                content: "Warm, influential counselors who genuinely love people. They are encouraging, great listeners, and eager to serve. They can be more people-focused than task-focused, but they shine whether they're in the spotlight or behind the scenes.",
+                development: ["Balance people and tasks", "Complete projects", "Stay organized", "Follow through on commitments"]
+            },
+            IC: {
+                title: "I/C - Caring Communicators",
+                content: "Caring communicators with strong attention to detail. They excel at improving systems and processes, but can become impatient or overly concerned with winning others' approval. They are often strong teachers and dependable workers.",
+                development: ["Be patient with others", "Focus on approval from within", "Balance detail with progress", "Trust your instincts"]
+            },
+            S: {
+                title: "S - Steady and Dependable",
+                content: "Steady and dependable; they thrive in safe, consistent environments. Loyal, forgiving, and great listeners, they value long-term relationships. Their greatest fear is loss of security. They may resist change, struggle with prioritizing, and need to grow in assertiveness.",
+                development: ["Take initiative", "Be open to change", "Handle confrontation constructively", "Be direct when needed", "Consider group goals over personal routines"]
+            },
+            SD: {
+                title: "S/D - Quiet Leaders",
+                content: "Quiet leaders who get the job done. They work best in small groups and avoid dominating others. They are motivated by challenges that allow for systematic solutions and perseverance.",
+                development: ["Embrace challenges", "Share leadership", "Communicate more openly", "Develop assertiveness"]
+            },
+            SI: {
+                title: "S/I - Warm, Relational Encouragers",
+                content: "Warm, relational encouragers who have many friends. They are accepting and flexible but may avoid confrontation and focus too much on being liked. They thrive on affirmation and make excellent team players.",
+                development: ["Address conflicts directly", "Focus on honesty over being liked", "Set healthy boundaries", "Balance harmony with progress"]
+            },
+            SC: {
+                title: "S/C - Diplomatic, Steady, and Detail-Oriented",
+                content: "Diplomatic, steady, and detail-oriented. They think carefully before acting and prefer logical conclusions. They may be overly sensitive to criticism but work well in precise, meaningful projects.",
+                development: ["Develop resilience to feedback", "Take action despite uncertainty", "Balance perfection with progress", "Share your ideas"]
+            },
+            C: {
+                title: "C - Compliant and Analytical",
+                content: "Compliant and analytical; they value accuracy and logical problem-solving. They fear criticism and strive for perfection. They can be critical of others but bring stability and a careful perspective to teams.",
+                development: ["Decide when necessary", "Build relationships intentionally", "Be open to different methods", "Focus on doing the right things, not just doing them right"]
+            },
+            CD: {
+                title: "C/D - Determined, Task-Oriented Planners",
+                content: "Determined, task-oriented planners who are highly aware of problems and driven to create solutions. They excel administratively but may struggle to show care for individuals. They benefit from developing stronger relationships.",
+                development: ["Show care for individuals", "Develop relationships", "Balance efficiency with empathy", "Delegate with appreciation"]
+            },
+            CI: {
+                title: "C/I - Detail-Oriented and Relational",
+                content: "Detail-oriented and relational. They value doing things right and creating stability. They may be overly sensitive to others' opinions but are strong judges of character.",
+                development: ["Build confidence in decisions", "Trust your judgment", "Balance feedback with self-trust", "Take appropriate risks"]
+            },
+            CS: {
+                title: "C/S - Stable, Precise, and Reserved",
+                content: "Stable, precise, and reserved. They prefer consistency and avoid risks or sudden changes. They fear criticism but are diligent and motivated by serving others.",
+                development: ["Embrace change gradually", "Build courage", "Try new approaches", "Trust in adaptability"]
+            }
+        };
+
+        const responses = { D: [0, 0, 0, 0, 0], I: [0, 0, 0, 0, 0], S: [0, 0, 0, 0, 0], C: [0, 0, 0, 0, 0] };
+        const optionLabels = ['Never', 'Rarely', 'Sometimes', 'Often', 'Always'];
+
+        function renderQuestions() {
+            const container = document.getElementById('questions-container');
+            
+            ['D', 'I', 'S', 'C'].forEach(type => {
+                const section = document.createElement('div');
+                section.className = 'section';
+                section.id = `section-${type}`;
+                
+                let html = `<h2 class="section-title">${type}</h2>`;
+                
+                questions[type].forEach((question, idx) => {
+                    html += `
+                        <div class="question">
+                            <p class="question-text">${question}</p>
+                            <div class="options">
+                    `;
+                    
+                    for (let i = 1; i <= 5; i++) {
+                        html += `
+                            <label class="option">
+                                <input type="radio" name="${type}-${idx}" value="${i}" onchange="handleResponse('${type}', ${idx}, ${i})">
+                                <span class="option-label">${optionLabels[i-1]}</span>
+                            </label>
+                        `;
+                    }
+                    
+                    html += `
+                            </div>
+                        </div>
+                    `;
+                });
+                
+                html += `<div class="section-total">Total: <span id="total-${type}">0</span> / 25</div>`;
+                
+                section.innerHTML = html;
+                container.appendChild(section);
+            });
+        }
+
+        function handleResponse(type, index, value) {
+            responses[type][index] = parseInt(value);
+            updateTotal(type);
+            checkAllAnswered();
+        }
+
+        function updateTotal(type) {
+            const total = responses[type].reduce((a, b) => a + b, 0);
+            document.getElementById(`total-${type}`).textContent = total;
+        }
+
+        function checkAllAnswered() {
+            const allAnswered = Object.values(responses).every(arr => arr.every(val => val !== 0));
+            const btn = document.getElementById('submit-btn');
+            
+            if (allAnswered) {
+                btn.disabled = false;
+                btn.textContent = 'See My Results';
+            } else {
+                btn.disabled = true;
+                btn.textContent = 'Please answer all questions';
+            }
+        }
+
+        function calculateResults() {
+            const totals = {
+                D: responses.D.reduce((a, b) => a + b, 0),
+                I: responses.I.reduce((a, b) => a + b, 0),
+                S: responses.S.reduce((a, b) => a + b, 0),
+                C: responses.C.reduce((a, b) => a + b, 0)
+            };
+
+            const sorted = Object.entries(totals)
+                .sort((a, b) => b[1] - a[1])
+                .map(([key]) => key);
+
+            return {
+                primary: sorted[0],
+                secondary: sorted[1],
+                totals: totals
+            };
+        }
+
+        function showResults() {
+            const result = calculateResults();
+            const resultCode = result.primary + result.secondary;
+            const resultDesc = descriptions[resultCode] || descriptions[result.primary];
+
+            let html = `
+                <div class="results">
+                    <h1>Your Results</h1>
+                    <div class="result-badge">
+                        <div class="result-code">${resultCode}</div>
+                    </div>
+                    <div class="result-description">
+                        <h2>${resultDesc.title}</h2>
+                        <p>${resultDesc.content}</p>
+                    </div>
+            `;
+
+            if (resultDesc.development) {
+                html += `
+                    <div class="development">
+                        <h3>Development Focus Areas</h3>
+                        <ul>
+                `;
+                resultDesc.development.forEach(item => {
+                    html += `<li>${item}</li>`;
+                });
+                html += `
+                        </ul>
+                    </div>
+                `;
+            }
+
+            html += `
+                    <div class="scores">
+                        <h3>Your Scores</h3>
+                        <div class="scores-grid">
+            `;
+
+            ['D', 'I', 'S', 'C'].forEach(type => {
+                html += `
+                    <div class="score-item">
+                        <div class="score-value">${result.totals[type]}</div>
+                        <div class="score-label">${type}</div>
+                    </div>
+                `;
+            });
+
+            html += `
+                        </div>
+                    </div>
+                    <button class="submit-btn" onclick="resetTest()">Take Test Again</button>
+                </div>
+            `;
+
+            document.getElementById('results-view').innerHTML = html;
+            document.getElementById('test-view').classList.add('hidden');
+            document.getElementById('results-view').classList.remove('hidden');
+        }
+
+        function resetTest() {
+            Object.keys(responses).forEach(key => {
+                responses[key] = [0, 0, 0, 0, 0];
+            });
+            
+            document.querySelectorAll('input[type="radio"]').forEach(input => {
+                input.checked = false;
+            });
+            
+            ['D', 'I', 'S', 'C'].forEach(type => {
+                document.getElementById(`total-${type}`).textContent = '0';
+            });
+            
+            checkAllAnswered();
+            
+            document.getElementById('test-view').classList.remove('hidden');
+            document.getElementById('results-view').classList.add('hidden');
+        }
+
+        document.getElementById('submit-btn').addEventListener('click', showResults);
+
+        renderQuestions();
+    </script>
+</body>
+</html>
